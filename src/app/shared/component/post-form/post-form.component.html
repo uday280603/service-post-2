@@ -1,0 +1,65 @@
+<div class="card h-100 mb-5">
+  <div class="card-body">
+    <form #postForm="ngForm" (ngSubmit)="onAddPost()">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input
+          ngModel
+          name="title"
+          #title="ngModel"
+          minlength="5"
+          pattern="^[A-Za-z ]+$"
+          required
+          type="text"
+          class="form-control"
+        />
+        <ng-container *ngIf="title.dirty && title.touched">
+          <strong *ngIf="title.hasError('minlength')" class="text-danger"
+            >Please Enter minimum 6 Letters..</strong
+          >
+          <strong *ngIf="title.hasError('pattern')" class="text-danger"
+            >Please Enter Valid Title..</strong
+          >
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="description">Post Description</label>
+        <input
+          ngModel
+          name="description"
+          #description="ngModel"
+          minlength="5"
+          pattern="^[a-zA-Z0-9\s.,!?@#$%^&*()_+\-=:;/]+$"
+          required
+          type="text"
+          class="form-control"
+        />
+        <ng-container *ngIf="description.dirty && description.touched">
+          <strong *ngIf="description.hasError('minlength')" class="text-danger"
+            >Please Enter minimum 6 Letters..</strong
+          >
+        </ng-container>
+      </div>
+
+      <button
+        *ngIf="!isInEditMode"
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="w-100"
+      >
+        Add Post
+      </button>
+      <button
+        *ngIf="isInEditMode"
+        mat-raised-button
+        color="accent"
+        type="button"
+        class="w-100"
+        (click)="onUpdate()"
+      >
+        Updated Post
+      </button>
+    </form>
+  </div>
+</div>

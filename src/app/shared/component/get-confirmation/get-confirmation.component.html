@@ -1,0 +1,18 @@
+<p>{{ msg }}</p>
+<div class="d-flex justify-content-between">
+  <button
+    mat-mini-fab
+    color="warn"
+    (click)="onClose(true)"
+    
+  >
+    <mat-icon>thumb_up</mat-icon>
+  </button>
+  <button
+    mat-mini-fab
+    color="primary"
+    (click)="onClose(false)"
+  >
+    <mat-icon>thumb_down</mat-icon>
+  </button>
+</div>
